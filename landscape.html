@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LYS Landscape Image Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Local fonts. If you switch fonts, update @font-face in styles.css -->
+  <link rel="preload" href="./font/CalimateBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./font/CalimateBlack.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./font/CalimateBook.ttf" as="font" type="font/ttf" crossorigin>
+
+  <link rel="stylesheet" href="./landscape-styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="controls">
+      <div class="header-section">
+        <h1 class="app-title">Landscape Generator</h1>
+        <a href="index.html" class="back-button">← Back to Main</a>
+      </div>
+
+      <div class="control-group">
+        <label><strong>Upload profile photo</strong></label>
+        <div class="file-upload-area">
+          <input id="profileInput" type="file" accept="image/*" />
+          <label for="profileInput" class="file-upload-button">
+            <svg class="upload-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7,10 12,15 17,10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="upload-text">Choose file or drag & drop</span>
+          </label>
+          <div class="file-info" id="fileInfo" style="display: none;">
+            <span class="file-name" id="fileName"></span>
+            <button type="button" class="remove-file" id="removeFile">×</button>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="control-group">
+        <label><strong>Overlay mode</strong></label>
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="overlayMode" value="none" checked />
+            <span class="overlay-indicator none-overlay"></span>
+            <span class="radio-label">None</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="overlayMode" value="art" />
+            <span class="overlay-indicator art-overlay"></span>
+            <span class="radio-label">Art</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="overlayMode" value="celebration" />
+            <span class="overlay-indicator celebration-overlay"></span>
+            <span class="radio-label">Celebration</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="overlayMode" value="education" />
+            <span class="overlay-indicator education-overlay"></span>
+            <span class="radio-label">Education</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="overlayMode" value="memes" />
+            <span class="overlay-indicator memes-overlay"></span>
+            <span class="radio-label">Memes</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="overlayMode" value="news" />
+            <span class="overlay-indicator news-overlay"></span>
+            <span class="radio-label">News</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="overlayMode" value="sports" />
+            <span class="overlay-indicator sports-overlay"></span>
+            <span class="radio-label">Sports</span>
+          </label>
+        </div>
+      </div>
+
+
+      <div class="control-group">
+        <label for="scaleControl"><strong>Scale</strong> <span id="scaleValue">1.00</span></label>
+        <input id="scaleControl" type="range" min="0.1" max="8.0" step="0.05" value="1" />
+      </div>
+
+      <div class="control-group">
+        <label for="positionX"><strong>Position X</strong> <span id="posXValue">0</span></label>
+        <input id="positionX" type="range" min="-400" max="400" step="1" value="0" />
+      </div>
+
+      <div class="control-group">
+        <label for="positionY"><strong>Position Y</strong> <span id="posYValue">0</span></label>
+        <input id="positionY" type="range" min="-400" max="400" step="1" value="0" />
+      </div>
+
+      <div class="control-group">
+        <label><strong>Text</strong></label>
+        <label for="showLys" class="sub-label" style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <input id="showLys" type="checkbox" /> Show "LYS" above headline
+        </label>
+        <label for="nameInput" class="sub-label">Headline</label>
+        <input id="nameInput" type="text" placeholder="Full name" />
+        <label for="jobInput" class="sub-label">Subtitle</label>
+        <textarea id="jobInput" rows="3" placeholder="Subtitle... (press Enter for new line)"></textarea>
+        <div style="display:none;">
+          <label class="sub-label">Headline background</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="headlineBgPreset" value="art" />
+              <span class="radio-color" style="background-color: #f932c0;"></span>
+              <span class="radio-label">Art</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="headlineBgPreset" value="celebration" checked />
+              <span class="radio-color" style="background-color: #adff02;"></span>
+              <span class="radio-label">Celebration</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="headlineBgPreset" value="education" />
+              <span class="radio-color" style="background-color: #ff5f1f;"></span>
+              <span class="radio-label">Education</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="headlineBgPreset" value="memes" />
+              <span class="radio-color" style="background-color: #ee2242;"></span>
+              <span class="radio-label">Memes</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="headlineBgPreset" value="news" />
+              <span class="radio-color" style="background-color: #44eeff;"></span>
+              <span class="radio-label">News</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="headlineBgPreset" value="sports" />
+              <span class="radio-color" style="background-color: #ffff00;"></span>
+              <span class="radio-label">Sports</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="headlineBgPreset" value="custom" />
+              <span class="radio-color custom-color"></span>
+              <span class="radio-label">Custom</span>
+            </label>
+          </div>
+          <input id="headlineBgCustom" type="color" value="#1f1740" style="display:none" />
+        </div>
+        <button id="updateText" type="button">Update Text</button>
+      </div>
+
+      <div class="control-group">
+        <button id="download" class="primary" type="button">Download JPG</button>
+      </div>
+
+      <div class="note">
+        Put PNG overlays in images/. Tweak layout constants in landscape-app.js (marked with INTERPRETATION).
+      </div>
+    </aside>
+
+    <main class="preview">
+      <div class="canvas-container">
+        <!-- INTERPRETATION: Landscape format uses 16:9 aspect ratio -->
+        <canvas id="main-canvas" width="1920" height="1080"></canvas>
+        <div class="drop-hint">Drop image here or paste from clipboard</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./landscape-app.js"></script>
+</body>
+</html>
